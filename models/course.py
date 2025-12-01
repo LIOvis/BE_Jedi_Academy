@@ -10,14 +10,14 @@ class Courses(db.Model):
     course_id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     instructor_id = db.Column(UUID(as_uuid=True), db.ForeignKey("Masters.master_id", ondelete="SET NULL"))
     course_name = db.Column(db.String(), unique=True, nullable=False)
-    difficulty = db.Column(db.String())
-    duration_weeks = db.Column(db.Integer())
-    max_students = db.Column(db.Integer())
+    difficulty = db.Column(db.String(), default='Low')
+    duration_weeks = db.Column(db.Integer(), default=15)
+    max_students = db.Column(db.Integer(), default=20)
 
     instructor = db.relationship("Masters", back_populates="courses")
     padawans = db.relationship("PadawansCourses", back_populates="course", cascade="all")
 
-    def __init__(self, course_name, instructor_id=None, difficulty=None, duration_weeks=None, max_students=None):
+    def __init__(self, course_name, instructor_id=None, difficulty='Low', duration_weeks=15, max_students=20):
         self.course_name = course_name
         self.instructor_id = instructor_id
         self.difficulty = difficulty
@@ -26,21 +26,21 @@ class Courses(db.Model):
 
 
     def new_course_obj():
-        Courses("", None, None, None, None)
+        return Courses("", None, 'Low', 15, 20)
 
 
 class CoursesSchema(ma.Schema):
     class Meta:
-        fields = ['course_id', 'course_name', 'instructor_id', 'difficulty', 'duration_weeks', 'max_students', 'instructor', 'padawans']
+        fields = ['course_id', 'course_name', 'difficulty', 'duration_weeks', 'max_students', 'instructor', 'padawans']
 
     course_id = ma.fields.UUID()
     course_name = ma.fields.String(required=True)
-    difficulty = ma.fields.String()
-    durration_weeks = ma.fields.Integer()
-    max_students = ma.fields.Integer()
+    difficulty = ma.fields.String(dump_default='Low')
+    duration_weeks = ma.fields.Integer(dump_default=15)
+    max_students = ma.fields.Integer(dump_default=20)
     
-    instructor = ma.fields.Nested("MastersSchema", exclude=['user', 'padawans', 'courses'])
-    padawans = ma.fields.Nested("PadawansSchema", many=True, exclude=['master', 'user', 'courses'])
+    instructor = ma.fields.Nested("MastersSchema", exclude=['user', 'courses'])
+    padawans = ma.fields.Nested("PadawansCoursesSchema", many=True, exclude=['course'])
 
 
 course_schema = CoursesSchema()

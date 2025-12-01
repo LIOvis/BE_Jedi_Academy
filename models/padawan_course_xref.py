@@ -1,4 +1,5 @@
 from sqlalchemy.dialects.postgresql import UUID
+from datetime import datetime
 import marshmallow as ma
 
 from db import db
@@ -9,8 +10,8 @@ class PadawansCourses(db.Model):
     padawan_id = db.Column(UUID(as_uuid=True), db.ForeignKey("Padawans.padawan_id"), primary_key=True)
     course_id = db.Column(UUID(as_uuid=True), db.ForeignKey("Courses.course_id"), primary_key=True)
 
-    enrollment_date = db.Column(db.DateTime())
-    completion_date = db.Column(db.DateTime())
+    enrollment_date = db.Column(db.Date(), default=datetime.today().date())
+    completion_date = db.Column(db.Date())
     final_score = db.Column(db.Float())
 
     padawan = db.relationship("Padawans", back_populates="courses")
@@ -32,13 +33,13 @@ class PadawansCoursesSchema(ma.Schema):
     class Meta:
         fields = ['enrollment_date', 'completion_date', 'final_score', 'padawan', 'course']
 
-    enrollment_date = ma.fields.DateTime()
-    completion_date = ma.fields.DateTime()
+    enrollment_date = ma.fields.Date()
+    completion_date = ma.fields.Date()
     final_score = ma.fields.Float()
 
     padawan = ma.fields.Nested("PadawansSchema", exclude=['courses'])
     course = ma.fields.Nested("CoursesSchema", exclude=['padawans'])
 
 
-padawan_course_schema = PadawansCourses()
-padawans_courses_schema = PadawansCourses(many=True)
+padawan_course_schema = PadawansCoursesSchema()
+padawans_courses_schema = PadawansCoursesSchema(many=True)

@@ -1,3 +1,4 @@
+from .padawan_course_controller import *
 from .lightsaber_controller import *
 from .crystal_controller import *
 from .padawan_controller import *

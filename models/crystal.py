@@ -10,12 +10,12 @@ class Crystals(db.Model):
     crystal_id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     crystal_type = db.Column(db.String(), unique=True, nullable=False)
     origin_planet = db.Column(db.String())
-    rarity_level = db.Column(db.String())
+    rarity_level = db.Column(db.String(), default='Low')
     force_amplify = db.Column(db.Float())
 
     lightsabers = db.relationship("Lightsabers", back_populates="crystal")
 
-    def __init__(self, crystal_type, origin_planet=None, rarity_level=None, force_amplify=None):
+    def __init__(self, crystal_type, origin_planet=None, rarity_level='Low', force_amplify=0.0):
         self.crystal_type = crystal_type
         self.origin_planet = origin_planet
         self.rarity_level = rarity_level
@@ -23,7 +23,7 @@ class Crystals(db.Model):
 
 
     def new_crystal_obj():
-        return Crystals("", None, None, None)
+        return Crystals("", None, "Low", 0.0)
     
 
 class CrystalsSchema(ma.Schema):
@@ -33,7 +33,7 @@ class CrystalsSchema(ma.Schema):
     crystal_id = ma.fields.UUID()
     crystal_type = ma.fields.String(required=True)
     origin_planet = ma.fields.String()
-    rarity_level = ma.fields.String()
+    rarity_level = ma.fields.String(dump_default='Low')
     force_amplify = ma.fields.Float()
 
     lightsabers = ma.fields.Nested("LightsabersSchema", many=True, exclude=['crystal'])

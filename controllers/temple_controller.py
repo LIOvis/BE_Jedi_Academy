@@ -8,7 +8,7 @@ from db import db
 
 @authenticate_return_auth
 def add_temple(auth_info):
-    if auth_info.user.force_rank == 'Grandmaster':
+    if auth_info.user.force_rank == 'Grand Master':
         post_data = request.form if request.form else request.json
 
         new_temple = Temples.new_temple_obj()
@@ -30,7 +30,7 @@ def add_temple(auth_info):
 
 @authenticate_return_auth
 def get_all_temples(auth_info):
-    if auth_info.user.force_rank in ['Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Council Member', 'Grand Master']:
         query = db.session.query(Temples).all()
 
         return jsonify({"message": "temples found", "results": temples_schema.dump(query)}), 200
@@ -40,7 +40,7 @@ def get_all_temples(auth_info):
 
 @authenticate_return_auth
 def get_temple_by_id(temple_id, auth_info):
-    if auth_info.user.force_rank in ['Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Council Member', 'Grand Master']:
         query = db.session.query(Temples).filter(Temples.temple_id == temple_id).first()
 
         if not query:
@@ -53,7 +53,7 @@ def get_temple_by_id(temple_id, auth_info):
 
 @authenticate_return_auth
 def update_temple_by_id(temple_id, auth_info):
-    if auth_info.user.force_rank == 'Grandmaster':
+    if auth_info.user.force_rank == 'Grand Master':
         post_data = request.form if request.form else request.json
         query = db.session.query(Temples).filter(Temples.temple_id == temple_id).first()
 
@@ -76,7 +76,7 @@ def update_temple_by_id(temple_id, auth_info):
 
 @authenticate_return_auth
 def delete_temple_by_id(temple_id, auth_info):
-    if auth_info.user.force_rank == 'Grandmaster':
+    if auth_info.user.force_rank == 'Grand Master':
         query = db.session.query(Temples).filter(Temples.temple_id == temple_id).first()
 
         if not query:

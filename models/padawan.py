@@ -14,7 +14,7 @@ class Padawans(db.Model):
     padawan_name = db.Column(db.String(), unique=True, nullable=False)
     age = db.Column(db.Integer())
     training_level = db.Column(db.Integer())
-    graduation_date = db.Column(db.DateTime())
+    graduation_date = db.Column(db.Date())
 
     master = db.relationship("Masters", back_populates="padawans")
     user = db.relationship("Users", back_populates="padawan")
@@ -43,7 +43,7 @@ class PadawansSchema(ma.Schema):
     padawan_name = ma.fields.String(required=True)
     age = ma.fields.Integer()
     training_level = ma.fields.Integer()
-    graduation_date = ma.fields.DateTime()
+    graduation_date = ma.fields.Date()
 
     master = ma.fields.Nested("MastersSchema", exclude=['padawans', 'courses'])
     user = ma.fields.Nested("UsersSchema", exclude=['padawan', 'master'])

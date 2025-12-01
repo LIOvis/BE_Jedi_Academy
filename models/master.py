@@ -41,8 +41,8 @@ class MastersSchema(ma.Schema):
     max_padawans = ma.fields.Integer()
 
     user = ma.fields.Nested('UsersSchema', exclude=['master', 'padawan'])
-    padawans = ma.fields.Nested('PadawansSchema', exclude=['master'])
-    courses = ma.fields.Nested('CoursesSchema', exclude=['instructor'])
+    padawans = ma.fields.Nested('PadawansSchema', many=True, exclude=['master'])
+    courses = ma.fields.Nested('CoursesSchema', many=True, exclude=['instructor'])
 
 
 master_schema = MastersSchema()

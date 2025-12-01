@@ -8,7 +8,7 @@ from db import db
 
 @authenticate_return_auth
 def add_species(auth_info):
-    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grand Master']:
         post_data = request.form if request.form else request.json
 
         new_species = Species.new_species_obj()
@@ -30,7 +30,7 @@ def add_species(auth_info):
 
 @authenticate_return_auth
 def get_all_species(auth_info):
-    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grand Master']:
         query = db.session.query(Species).all()
 
         return jsonify({"message": "species found", "results": many_species_schema.dump(query)}), 200
@@ -40,7 +40,7 @@ def get_all_species(auth_info):
 
 @authenticate_return_auth
 def get_species_by_id(species_id, auth_info):
-    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Master', 'Council Member', 'Grand Master']:
         query = db.session.query(Species).filter(Species.species_id == species_id).first()
 
         if not query:
@@ -53,7 +53,7 @@ def get_species_by_id(species_id, auth_info):
 
 @authenticate_return_auth
 def update_species_by_id(species_id, auth_info):
-    if auth_info.user.force_rank in ['Council Member', 'Grandmaster']:
+    if auth_info.user.force_rank in ['Council Member', 'Grand Master']:
         post_data = request.form if request.form else request.json
         query = db.session.query(Species).filter(Species.species_id == species_id).first()
 
@@ -76,7 +76,7 @@ def update_species_by_id(species_id, auth_info):
 
 @authenticate_return_auth
 def delete_species_by_id(species_id, auth_info):
-    if auth_info.user.force_rank == 'Grandmaster':
+    if auth_info.user.force_rank == 'Grand Master':
         query = db.session.query(Species).filter(Species.species_id == species_id).first()
 
         if not query:

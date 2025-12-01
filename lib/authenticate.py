@@ -3,7 +3,7 @@ from datetime import datetime
 from uuid import UUID
 import functools
 
-from models.auth_tokens import AuthTokens
+from models.auth_token import AuthTokens
 from db import db
 
 

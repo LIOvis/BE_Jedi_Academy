@@ -1,3 +1,4 @@
+from .padawan_course_routes import enroll
 from .lightsaber_routes import lightsaber
 from .crystal_routes import crystal
 from .padawan_routes import padawan

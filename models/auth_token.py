@@ -12,7 +12,7 @@ class AuthTokens(db.Model):
     user_id = db.Column(UUID(as_uuid=True), db.ForeignKey('Users.user_id'), nullable=False)
     expiration = db.Column(db.DateTime(), nullable=False)
 
-    user = db.relationship('Users', back_populates='auth', uselist=False, cascade="all, delete-orphan")
+    user = db.relationship('Users', back_populates='auth', uselist=False)
 
 
     def __init__(self, user_id, expiration):
