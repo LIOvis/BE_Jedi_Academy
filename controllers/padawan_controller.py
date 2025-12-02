@@ -130,7 +130,7 @@ def update_padawan_by_id(padawan_id, auth_info):
             return jsonify({"message": "forbidden: higher force rank required to update another master's padawan"}), 403
         
         if auth_info.user.force_rank == 'Master' and 'master_id' in post_data:
-            return jsonify({"message": "forbidden: higher force rank required to reassign padawan"})
+            return jsonify({"message": "forbidden: higher force rank required to reassign padawan"}), 403
         
         if 'master_id' in post_data:
             master_query = db.session.query(Masters).filter(Masters.master_id == post_data.get('master_id')).first()

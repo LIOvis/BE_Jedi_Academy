@@ -71,9 +71,6 @@ def update_master_by_id(master_id, auth_info):
         if auth_info.user.force_rank == 'Master':
             if not auth_info.user.master or auth_info.user.master_id != master_id:
                 return jsonify({"message": "forbidden: higher force rank required to update another master"}), 403
-            
-        if auth_info.user.force_rank != 'Grand Master' and 'force_rank' in post_data:
-            return jsonify({"message": "forbidden: higher force rank required to update master's force rank"}), 403
 
         query = db.session.query(Masters).filter(Masters.master_id == master_id).first()
 

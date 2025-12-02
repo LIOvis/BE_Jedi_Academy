@@ -107,7 +107,7 @@ def update_course_by_id(course_id, auth_info):
         query = db.session.query(Courses).filter(Courses.course_id == course_id).first()
         
         if auth_info.user.force_rank == 'Master' and query.master_id and auth_info.user.master.master_id != query.master_id:
-            return jsonify({"message": "forbidden: higher force rank required to update another master's course"})
+            return jsonify({"message": "forbidden: higher force rank required to update another master's course"}), 403
 
         if not query:
             return jsonify({"message": "course not found"}), 404
@@ -164,7 +164,7 @@ def delete_course_by_id(course_id, auth_info):
         query = db.session.query(Courses).filter(Courses.course_id == course_id).first()
 
         if auth_info.user.force_rank == 'Master' and query.master_id and auth_info.user.master.master_id != query.master_id:
-            return jsonify({"message": "forbidden: higher force rank required to delete another master's course"})
+            return jsonify({"message": "forbidden: higher force rank required to delete another master's course"}), 403
 
         if not query:
             return jsonify({"message": "course not found"}), 404

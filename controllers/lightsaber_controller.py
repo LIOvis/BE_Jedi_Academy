@@ -52,7 +52,7 @@ def get_all_lightsabers(auth_info):
 
         query = db.session.query(Lightsabers).all()
 
-        return jsonify({"message": "lightsabers found", "results": lightsabers_schema.dump(query)})
+        return jsonify({"message": "lightsabers found", "results": lightsabers_schema.dump(query)}), 200
     
     return jsonify({"message": "forbidden: higher force rank required"}), 403
 
@@ -81,7 +81,7 @@ def update_lightsaber_by_id(saber_id, auth_info):
     if auth_info.user.user_id != query.owner_id or auth_info.user.force_rank not in ['Council Member', 'Grand Master']:
         return jsonify({"message": "forbidden: higher force rank required"}), 403
     
-    if 'owner_id' in post_data:
+    if 'owner_id' in post_data and auth_info.user.force_rank not in ['Council Member', 'Grand Master']:
         return jsonify({"message": "forbidden: higher force rank required to change ownership"}), 403
     
     if 'crystal_id' in post_data:
